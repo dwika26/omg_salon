@@ -22,7 +22,7 @@ class AppointmentController extends Controller
 
         $request->user()->appointments()->create($validated);
 
-        return back()->with('success', 'Appointment specificed successfully!');
+        return back()->with('success', 'Appointment scheduled successfully!');
     }
 
     public function destroy(Appointment $appointment)
