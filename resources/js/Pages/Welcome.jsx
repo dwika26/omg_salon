@@ -4,6 +4,7 @@ import Footer from '@/Components/Footer';
 
 export default function Welcome({ auth, categories, galleries }) {
     const [scrolled, setScrolled] = useState(false);
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -58,8 +59,55 @@ export default function Welcome({ auth, categories, galleries }) {
                             BOOK APPOINTMENT
                         </Link>
                     </div>
+
+                    {/* Hamburger Button */}
+                    <button
+                        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                        className={`md:hidden p-2 rounded-md focus:outline-none transition-colors duration-300 ${scrolled ? 'text-[#333333] hover:text-[#C5A880]' : 'text-white hover:text-[#C5A880]'}`}
+                    >
+                        <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            {mobileMenuOpen ? (
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                            ) : (
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+                            )}
+                        </svg>
+                    </button>
                 </div>
             </nav>
+
+            {/* Mobile Menu Panel */}
+            {mobileMenuOpen && (
+                <div className="fixed inset-0 z-[100] bg-black/60 md:hidden transition-opacity duration-300" onClick={() => setMobileMenuOpen(false)}>
+                    <div 
+                        className="fixed top-0 right-0 w-4/5 max-w-sm h-full bg-[#F9F9F9] shadow-2xl p-8 flex flex-col z-[101] animate-[slideIn_0.3s_ease-out]"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="flex justify-between items-center mb-12">
+                            <span className="font-serif tracking-widest text-[#333333] text-lg font-light">MENU</span>
+                            <button onClick={() => setMobileMenuOpen(false)} className="text-[#333333] hover:text-[#C5A880]">
+                                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div className="flex flex-col space-y-6 text-sm tracking-[0.2em] uppercase font-light text-[#555555]">
+                            <Link href="/" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#C5A880] transition-colors py-2 border-b border-[#EAEAEA]">Home</Link>
+                            <Link href="/treatment" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#C5A880] transition-colors py-2 border-b border-[#EAEAEA]">Treatments</Link>
+                            <a href="#reviews" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#C5A880] transition-colors py-2 border-b border-[#EAEAEA]">Reviews</a>
+                            <a href="#location" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#C5A880] transition-colors py-2 border-b border-[#EAEAEA]">Sanctuary</a>
+                            {auth.user ? (
+                                <Link href={route('dashboard')} onClick={() => setMobileMenuOpen(false)} className="hover:text-[#C5A880] transition-colors py-2 border-b border-[#EAEAEA]">Dashboard</Link>
+                            ) : (
+                                <Link href={route('login')} onClick={() => setMobileMenuOpen(false)} className="hover:text-[#C5A880] transition-colors py-2 border-b border-[#EAEAEA]">Log In</Link>
+                            )}
+                            <Link href={route('register')} onClick={() => setMobileMenuOpen(false)} className="border border-[#C5A880] text-[#C5A880] hover:bg-[#C5A880] hover:text-white px-6 py-3 text-center transition-all duration-300 mt-4">
+                                BOOK APPOINTMENT
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+            )}
 
             {/* Hero Section */}
             <main className="relative min-h-screen flex items-center justify-center pt-20">
@@ -267,6 +315,11 @@ export default function Welcome({ auth, categories, galleries }) {
                 @keyframes scrollLeft {
                     0% { transform: translateX(0); }
                     100% { transform: translateX(-50%); }
+                }
+
+                @keyframes slideIn {
+                    0% { transform: translateX(100%); }
+                    100% { transform: translateX(0); }
                 }
             `}</style>
         </div>

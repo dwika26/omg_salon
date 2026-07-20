@@ -44,6 +44,10 @@ class StaffController extends Controller
             'base_amount' => 'required|numeric|min:0'
         ]);
 
+        if ($validated['salary_type'] === 'Commission' && $validated['base_amount'] >= 1) {
+            $validated['base_amount'] = $validated['base_amount'] / 100;
+        }
+
         $staff->update($validated);
 
         return redirect()->back();
