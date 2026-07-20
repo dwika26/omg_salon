@@ -71,7 +71,7 @@ export default function AdminDashboard({ auth, appointments, staffs, stats }) {
             day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
         });
 
-        const message = `Halo ${name},\n\nTerima kasih telah melakukan reservasi di OMG Spa & Salon.\n\nDetail Reservasi:\nLayanan: ${service}\nWaktu: ${friendlyDate}\n\nKami mengonfirmasi jadwal ini. Sampai jumpa! ðŸŒŸ`;
+        const message = `Halo ${name},\n\nTerima kasih telah melakukan reservasi di OMG Spa & Salon.\n\nDetail Reservasi:\nLayanan: ${service}\nWaktu: ${friendlyDate}\n\nKami mengonfirmasi jadwal ini. Sampai jumpa! 🌟`;
 
         return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
     };
@@ -107,7 +107,7 @@ export default function AdminDashboard({ auth, appointments, staffs, stats }) {
                                 }`}
                             >
                                 <span className={`w-1.5 h-1.5 rounded-full ${isLive ? 'bg-green-500 animate-pulse' : 'bg-gray-400'}`}></span>
-                                {isLive ? `Live Â· ${countdown}s` : 'Paused'}
+                                {isLive ? `Live • ${countdown}s` : 'Paused'}
                             </button>
 
                             {/* Manual Refresh Button */}
@@ -201,7 +201,7 @@ export default function AdminDashboard({ auth, appointments, staffs, stats }) {
                                             <div className="flex flex-col">
                                                 <span className="text-base font-medium text-[#333333] tracking-wide">{appt.user?.name || 'Unknown'}</span>
                                                 <span className="text-sm text-[#888888] mt-1 flex items-center gap-1">
-                                                    ðŸ“ž {appt.user?.phone || 'No Phone'}
+                                                    📞 {appt.user?.phone || 'No Phone'}
                                                 </span>
                                             </div>
                                         </td>
@@ -291,7 +291,7 @@ export default function AdminDashboard({ auth, appointments, staffs, stats }) {
             {/* Admin Footer */}
             <footer className="border-t border-[#EAEAEA] bg-[#F9F9F9] py-4 px-6 text-center">
                 <p className="text-[11px] uppercase tracking-[0.2em] text-[#A89F91]">
-                    Â© {new Date().getFullYear()} OMG Spa &amp; Salon &nbsp;Â·&nbsp; Admin Panel
+                    © {new Date().getFullYear()} OMG Spa &amp; Salon &nbsp;·&nbsp; Admin Panel
                 </p>
             </footer>
         </div>
