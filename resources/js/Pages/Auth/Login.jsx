@@ -154,6 +154,13 @@ export default function Login({ status, canResetPassword }) {
                         </div>
                     </form>
 
+                    <div className="mt-8 text-center text-sm text-[#888888]">
+                        Don't have an account?{' '}
+                        <Link href={route('register')} className="text-[#C5A880] font-medium hover:underline tracking-wide underline-offset-4">
+                            Register here
+                        </Link>
+                    </div>
+
                     <div className="mt-12 text-center text-sm text-[#888888] border-t border-[#EAEAEA] pt-6">
                         © {new Date().getFullYear()} OMG Spa &amp; Salon. All rights reserved.
                     </div>
